@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julia & Peter — Engagement Celebration</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        knotBg: '#FAF9F6',
+                        knotCard: '#FFFFFF',
+                        knotBorder: '#E5E0D8',
+                        knotText: '#2A2A2A',
+                        knotMuted: '#666666',
+                        knotOlive: '#5B6447',
+                        knotGold: '#C5A059',
+                        knotLightSage: '#F2F4EF'
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FAF9F6;
+            color: #2A2A2A;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-cormorant {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .backdrop-knot {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, padding 0.35s ease;
+        }
+        .accordion-content.active {
+            max-height: 200px;
+        }
+    </style>
+</head>
+<body class="antialiased text-knotText">
+
+    <!-- NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 w-full z-40 backdrop-knot border-b border-knotBorder shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between">
+            <a href="#hero" class="font-cormorant text-2xl sm:text-3xl font-medium tracking-wide text-knotText flex items-center gap-1.5 py-1">
+                Julia <span class="text-knotOlive italic font-normal">&amp;</span> Peter
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-10 text-xs uppercase tracking-[0.2em] text-knotText font-semibold">
+                <a href="#hero" class="hover:text-knotOlive transition-colors py-2">Home</a>
+                <a href="#details" class="hover:text-knotOlive transition-colors py-2">Details</a>
+                <a href="#faq" class="hover:text-knotOlive transition-colors py-2">Q + A</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+
+                <!-- Mobile Nav Toggle -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden text-knotText text-xl p-2 min-h-[48px] min-w-[48px] flex items-center justify-center focus:outline-none" aria-label="Toggle menu">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-knotBorder px-6 py-4 space-y-3 shadow-lg">
+            <a href="#hero" onclick="toggleMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-knotText hover:text-knotOlive py-2 font-medium">Home</a>
+            <a href="#details" onclick="toggleMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-knotText hover:text-knotOlive py-2 font-medium">Details</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block text-xs uppercase tracking-[0.2em] text-knotText hover:text-knotOlive py-2 font-medium">Q + A</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-24 sm:pt-28 pb-16 px-4 text-center overflow-hidden bg-knotBg">
+        <!-- CHANGE OF LOCATION ANNOUNCEMENT -->
+        <div class="max-w-2xl mx-auto mb-8 bg-knotLightSage border-2 border-knotGold rounded-sm px-6 py-5 shadow-sm">
+            <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.3em] text-knotOlive mb-1"><i class="fa-solid fa-bullhorn mr-2"></i>Change of Location</p>
+            <p class="font-cormorant text-2xl sm:text-3xl text-knotText">The celebration has moved to <span class="italic text-knotOlive font-semibold">St Therese Club</span></p>
+            <a href="#details" class="inline-block mt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-knotText underline underline-offset-4 hover:text-knotOlive">See new location &amp; map</a>
+        </div>
+        <div class="max-w-4xl mx-auto mb-6 sm:mb-8 px-4">
+            <img src="https://media-api.xogrp.com/images/13481c4a-0d4b-4419-ab89-f9ac56136403~rt_auto-rs_2880.h" 
+                 alt="Floral Theme Header" 
+                 class="w-full max-h-56 sm:max-h-72 object-contain mx-auto"
+                 onerror="this.style.display='none'">
+        </div>
+
+        <div class="max-w-3xl mx-auto z-10">
+            <div class="mb-4 inline-block">
+                <span class="font-cormorant text-4xl sm:text-5xl text-knotOlive tracking-widest block font-light">J &amp; P</span>
+                <div class="w-12 h-px bg-knotGold mx-auto mt-2"></div>
+            </div>
+
+            <p class="text-xs sm:text-sm font-semibold tracking-[0.3em] uppercase text-knotMuted mb-3">
+                We're Getting Engaged
+            </p>
+
+            <h1 class="font-cormorant text-5xl sm:text-7xl lg:text-8xl font-normal tracking-wide text-knotText mb-4">
+                Julia &amp; Peter
+            </h1>
+            
+            <p class="font-cormorant text-xl sm:text-3xl italic text-knotOlive font-normal mb-8">
+                Saturday, January 2, 2027 • Cairo, Egypt
+            </p>
+
+            <!-- Countdown Timer -->
+            <div class="my-8 sm:my-10 bg-white p-6 sm:p-8 rounded-sm border border-knotBorder max-w-lg mx-auto shadow-sm">
+                <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-knotMuted mb-4">Countdown To Our Day</p>
+                <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
+                    <div class="p-2">
+                        <span id="days" class="font-cormorant text-3xl sm:text-5xl text-knotText font-normal">00</span>
+                        <span class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-knotMuted mt-1">Days</span>
+                    </div>
+                    <div class="p-2">
+                        <span id="hours" class="font-cormorant text-3xl sm:text-5xl text-knotText font-normal">00</span>
+                        <span class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-knotMuted mt-1">Hours</span>
+                    </div>
+                    <div class="p-2">
+                        <span id="minutes" class="font-cormorant text-3xl sm:text-5xl text-knotText font-normal">00</span>
+                        <span class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-knotMuted mt-1">Mins</span>
+                    </div>
+                    <div class="p-2">
+                        <span id="seconds" class="font-cormorant text-3xl sm:text-5xl text-knotText font-normal">00</span>
+                        <span class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-knotMuted mt-1">Secs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIVIDER -->
+    <div class="max-w-xs mx-auto py-4 text-center">
+        <span class="text-knotGold font-cormorant text-2xl font-light">✦ ✦ ✦</span>
+    </div>
+
+    <!-- EVENT DETAILS SECTION -->
+    <section id="details" class="py-16 sm:py-20 px-4 sm:px-6 max-w-4xl mx-auto">
+        <div class="text-center mb-12 sm:mb-16">
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-knotMuted mb-2">The Celebration</p>
+            <h2 class="font-cormorant text-4xl sm:text-6xl font-normal text-knotText">Event Details</h2>
+            <div class="w-12 h-px bg-knotGold mx-auto mt-4"></div>
+        </div>
+
+        <div class="bg-white rounded-sm border border-knotBorder p-8 sm:p-12 shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div class="space-y-6 text-center md:text-left">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-knotOlive block mb-1">When</span>
+                        <h3 class="font-cormorant text-3xl text-knotText font-normal">Saturday, January 2, 2027</h3>
+                        <p class="text-sm font-medium text-knotMuted mt-1">3:00 PM – 11:00 PM</p>
+                    </div>
+
+                    <div class="w-full h-px bg-knotBorder"></div>
+
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-knotOlive block mb-1">Where</span>
+                        <span class="inline-block mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white bg-knotGold px-2 py-0.5 rounded-sm">New Location</span>
+                        <h3 class="font-cormorant text-3xl text-knotText font-normal mb-2">St Therese Club</h3>
+                        <p class="text-xs sm:text-sm text-knotMuted leading-relaxed">
+                            Please note the venue has changed. <a href="https://maps.app.goo.gl/sBS4EAmuHNDyu7an8" target="_blank" rel="noopener noreferrer" class="text-knotOlive underline underline-offset-2">Open in Google Maps</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="relative w-full h-[260px] sm:h-[320px] rounded-sm overflow-hidden border border-knotBorder bg-knotBg">
+                        <iframe 
+                            title="St Therese Club Map Pin" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            loading="lazy" 
+                            allowfullscreen
+                            src="https://maps.google.com/maps?q=St+Therese+Club,+Cairo,+Egypt&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                        </iframe>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/sBS4EAmuHNDyu7an8" target="_blank" rel="noopener noreferrer" class="w-full bg-white hover:bg-knotBg text-knotText font-semibold text-xs uppercase tracking-[0.2em] px-6 py-4 min-h-[48px] flex items-center justify-center border border-knotBorder rounded-sm transition-colors text-center shadow-sm">
+                        Get Directions <i class="fa-solid fa-location-arrow ml-2 text-knotOlive"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Q&A SECTION -->
+    <section id="faq" class="py-16 sm:py-20 px-4 sm:px-6 max-w-3xl mx-auto">
+        <div class="text-center mb-12">
+            <p class="text-xs font-bold uppercase tracking-[0.3em] text-knotMuted mb-2">Everything You Need To Know</p>
+            <h2 class="font-cormorant text-4xl sm:text-6xl font-normal text-knotText">Questions &amp; Answers</h2>
+            <div class="w-12 h-px bg-knotGold mx-auto mt-4"></div>
+        </div>
+
+        <div class="space-y-4">
+
+            <div class="bg-white rounded-sm border border-knotBorder">
+                <button class="w-full px-6 py-5 min-h-[52px] text-left font-cormorant text-xl sm:text-2xl font-normal text-knotText flex justify-between items-center focus:outline-none" onclick="toggleAccordion(2)">
+                    <span>What time should I arrive at the ceremony?</span>
+                    <i id="acc-icon-2" class="fa-solid fa-plus text-knotOlive text-sm transition-transform duration-300 ml-4 shrink-0"></i>
+                </button>
+                <div id="acc-content-2" class="accordion-content px-6 text-xs sm:text-sm text-knotMuted font-normal leading-relaxed">
+                    <p class="pb-6 pt-2 border-t border-knotBorder/50">Please make sure to arrive at 3PM sharp</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-sm border border-knotBorder">
+                <button class="w-full px-6 py-5 min-h-[52px] text-left font-cormorant text-xl sm:text-2xl font-normal text-knotText flex justify-between items-center focus:outline-none" onclick="toggleAccordion(3)">
+                    <span>Is the engagement indoors or outdoors?</span>
+                    <i id="acc-icon-3" class="fa-solid fa-plus text-knotOlive text-sm transition-transform duration-300 ml-4 shrink-0"></i>
+                </button>
+                <div id="acc-content-3" class="accordion-content px-6 text-xs sm:text-sm text-knotMuted font-normal leading-relaxed">
+                    <p class="pb-6 pt-2 border-t border-knotBorder/50">Indoors only!</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-sm border border-knotBorder">
+                <button class="w-full px-6 py-5 min-h-[52px] text-left font-cormorant text-xl sm:text-2xl font-normal text-knotText flex justify-between items-center focus:outline-none" onclick="toggleAccordion(4)">
+                    <span>Can I take pictures during the ceremony?</span>
+                    <i id="acc-icon-4" class="fa-solid fa-plus text-knotOlive text-sm transition-transform duration-300 ml-4 shrink-0"></i>
+                </button>
+                <div id="acc-content-4" class="accordion-content px-6 text-xs sm:text-sm text-knotMuted font-normal leading-relaxed">
+                    <p class="pb-6 pt-2 border-t border-knotBorder/50">Please ! And make sure to share them with us. Remember to ask for the QR code.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-12 pb-0 bg-knotBg text-center overflow-hidden border-t border-knotBorder/40">
+        <div class="max-w-4xl mx-auto px-4">
+            <h3 class="font-cormorant text-4xl text-knotText font-normal mb-2">Julia &amp; Peter</h3>
+            <p class="text-[10px] font-bold tracking-[0.3em] uppercase text-knotMuted mb-6">January 2, 2027 • Cairo, Egypt</p>
+            <p class="text-xs text-knotMuted mb-6">With Love, Julia &amp; Peter</p>
+        </div>
+
+        <div class="w-full max-w-2xl mx-auto pt-2">
+            <img src="https://media-api.xogrp.com/images/45a9ac2b-fe04-4796-a21d-feae7f6bb33c~rt_auto-rs_2880.h" 
+                 alt="Floral Theme Footer" 
+                 class="w-full h-auto max-h-36 sm:max-h-48 object-contain mx-auto block opacity-90"
+                 onerror="this.style.display='none'">
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT & LOGIC -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        }
+
+        // Live Countdown
+        const targetDate = new Date("January 2, 2027 15:00:00").getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = String(days).padStart(2, '0');
+                document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+                document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+                document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById("countdown").innerHTML = "<p class='font-cormorant text-2xl text-knotOlive font-normal'>The Celebration Has Begun!</p>";
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Accordion Toggle
+        function toggleAccordion(index) {
+            const content = document.getElementById(`acc-content-${index}`);
+            const icon = document.getElementById(`acc-icon-${index}`);
+            const isOpen = content.classList.contains('active');
+
+            document.querySelectorAll('.accordion-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('[id^="acc-icon-"]').forEach(el => {
+                el.classList.remove('fa-minus');
+                el.classList.add('fa-plus');
+            });
+
+            if (!isOpen) {
+                content.classList.add('active');
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus');
+            }
+        }
+
+        
+    </script>
+</body>
+</html>
